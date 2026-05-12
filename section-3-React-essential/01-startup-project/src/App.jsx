@@ -5,6 +5,7 @@ import Header from './components/Header/Header.jsx';
 import CoreConcepts from './components/CoreComponents/CoreConcepts.jsx';
 import componentsImg from './assets/components.png';
 import {CORE_CONCEPTS} from './data.js';
+import TabButton from "./components/TabButton.jsx";
 
 
 function App() {
@@ -31,6 +32,19 @@ function App() {
 
               </ul>
           </section>
+
+          {/*children props*/}
+          <section id="examples">
+              <h2>Examples</h2>
+              <menu>
+                  <TabButton>Components</TabButton>
+                  <TabButton>JSX</TabButton>
+                  <TabButton>Props</TabButton>
+                  <TabButton>State</TabButton>
+
+              </menu>
+          </section>
+
       </main>
     </div>
   )
