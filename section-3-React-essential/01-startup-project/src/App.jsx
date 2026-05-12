@@ -1,51 +1,13 @@
 import './App.css'
 // importing img
-import reactImg from './assets/react-core-concepts.png';
+
+import Header from './components/Header/Header.jsx';
+import CoreConcepts from './components/CoreComponents/CoreConcepts.jsx';
 import componentsImg from './assets/components.png';
 import {CORE_CONCEPTS} from './data.js';
 
-//displaying dynamic content
-const reactDescription = ['Crucial', 'Core', 'Fundamental'];
-
-function genRandomIdx(max){
-    return Math.floor(Math.random() * max) + 1;
-}
-
-
-function Header(){
-
-    const description = reactDescription[genRandomIdx(2)];
-
-  return (
-      <header>
-          {/*//using imported img*/}
-        <img src={reactImg} alt="Stylized atom" />
-        <h1>React Essentials</h1>
-        <p>
-            {/*dynamic value*/}
-            {description} React concepts you will need for almost any app you are
-          going to build!
-        </p>
-      </header>
-  )
-}
-
-//props
-// We can name it anything instead of props
-function CoreConcepts({image, title, description}){ //order dosen't matter
-    return (
-        <>
-            <li>
-                <img src={image} alt={title}/>
-                <h3>{title}</h3>
-                <p>{description}</p>
-            </li>
-        </>
-    )
-}
 
 function App() {
-
 
   return (
     <div>
