@@ -39,7 +39,7 @@ function App() {
               <h2>Core concepts</h2>
               <ul>
 
-                  <CoreConcepts
+                  {/*<CoreConcepts
                       title="Components"
                       description="The core UI building block"
                       image={componentsImg} />
@@ -47,9 +47,15 @@ function App() {
                       title={CORE_CONCEPTS[1].title}
                       description={CORE_CONCEPTS[1].description}
                       image={CORE_CONCEPTS[1].image}/>
-                  {/*If we have to give the same props name inside these core concepts as they are present in the data.js file, then we can simply destructure the incoming object */}
+                  If we have to give the same props name inside these core concepts as they are present in the data.js file, then we can simply destructure the incoming object
                   <CoreConcepts {...CORE_CONCEPTS[2]} />
-                  <CoreConcepts {...CORE_CONCEPTS[3]} />
+                  <CoreConcepts {...CORE_CONCEPTS[3]} />*/}
+
+                  {/*listing data dynamically*/}
+                  {CORE_CONCEPTS.map((conceptItem) => {
+                      return <CoreConcepts key={conceptItem.title} {...conceptItem} />
+                      }
+                  )}
 
               </ul>
           </section>
