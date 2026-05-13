@@ -9,6 +9,12 @@ import TabButton from "./components/TabButton.jsx";
 
 
 function App() {
+    let tabContent = 'Please click a button'
+
+    function handleSelect(selectedButton){
+        // selectedButton = components, JSX, props, state
+        tabContent = selectedButton;
+    }
 
   return (
     <div>
@@ -37,12 +43,13 @@ function App() {
           <section id="examples">
               <h2>Examples</h2>
               <menu>
-                  <TabButton>Components</TabButton>
-                  <TabButton>JSX</TabButton>
-                  <TabButton>Props</TabButton>
-                  <TabButton>State</TabButton>
+                  <TabButton onSelect={() => handleSelect('components')} >Components</TabButton>
+                  <TabButton onSelect={() => handleSelect('JSX')} >JSX</TabButton>
+                  <TabButton onSelect={() => handleSelect('Props')} >Props</TabButton>
+                  <TabButton onSelect={() => handleSelect('State')} >State</TabButton>
 
               </menu>
+              {tabContent}
           </section>
 
       </main>
