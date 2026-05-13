@@ -4,16 +4,18 @@ import './App.css'
 import Header from './components/Header/Header.jsx';
 import CoreConcepts from './components/CoreComponents/CoreConcepts.jsx';
 import componentsImg from './assets/components.png';
-import {CORE_CONCEPTS} from './data.js';
+import {CORE_CONCEPTS, EXAMPLES} from './data.js';
 import TabButton from "./components/TabButton.jsx";
-
+import {useState} from "react";
 
 function App() {
-    let tabContent = 'Please click a button'
+    const [tabContent, setTabContent] = useState('components')
 
     function handleSelect(selectedButton){
         // selectedButton = components, JSX, props, state
-        tabContent = selectedButton;
+        setTabContent(selectedButton);
+        //Here it will not print the updated value of the tab content as the don't immediately update the value. It schedules a re-render and after the re-render there is an update in the value
+        console.log(tabContent);
     }
 
   return (
@@ -44,12 +46,20 @@ function App() {
               <h2>Examples</h2>
               <menu>
                   <TabButton onSelect={() => handleSelect('components')} >Components</TabButton>
-                  <TabButton onSelect={() => handleSelect('JSX')} >JSX</TabButton>
-                  <TabButton onSelect={() => handleSelect('Props')} >Props</TabButton>
-                  <TabButton onSelect={() => handleSelect('State')} >State</TabButton>
+                  <TabButton onSelect={() => handleSelect('jsx')} >JSX</TabButton>
+                  <TabButton onSelect={() => handleSelect('props')} >Props</TabButton>
+                  <TabButton onSelect={() => handleSelect('state')} >State</TabButton>
 
               </menu>
-              {tabContent}
+              <div id="tab-content">
+                  <h3>{EXAMPLES[tabContent].title}</h3>
+                  <p>{EXAMPLES[tabContent].description}</p>
+                  <pre>
+                      <code>
+                          {EXAMPLES[tabContent].code}
+                      </code>
+                  </pre>
+              </div>
           </section>
 
       </main>
